@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Dummy API Example</h2>
+<pre id="output"></pre>
+
+<script>
+  fetch('https://jsonplaceholder.typicode.com/posts/1')  // API ku request
+    .then(response => response.json())                  // Response JSON format-la convert
+    .then(data => {
+      document.getElementById("output").textContent = JSON.stringify(data, null, 2); // Show data
+    })
+    .catch(error => console.error('Error:', error));     // Error handle
+</script>
+
+</body>
+</html>

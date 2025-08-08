@@ -1,0 +1,33 @@
+Zoho company was founded in 1996 by sridhar vembu
+zoho crm was released in 2005
+its products are crm,marketing automation,customer service,accounting,project management,hr and e-commercial tools
+
+Collaboration & Communication
+zoho mail - secure email hosting
+zoho cliq - Team communication/chat tool
+zoho meeting - online meeting and webinars
+zoho workdrive - cloud file storage and collaboration(google drive) 
+zoho connect - team collaboration platform (like microsoft teams)
+
+IT & Support
+zoho desk - help desk software
+
+
+?? Project Management & Operations
+
+Zoho Projects – Project planning and tracking.
+
+
+Zoho Sprints – Agile project management.
+
+
+Zoho Creator – Low-code app development platform.
+
+
+Zoho Flow – Workflow automation. 
+
+Software development tools used in zoho
+1.zoho creator
+2.Deluge
+3.Zoho catalyst
+4.zoho workdrive

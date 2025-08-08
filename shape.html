@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shape Color Changer</title>
+  <style>
+    #shape {
+      width: 150px;
+      height: 150px;
+      background-color: blue;
+      margin: 30px auto;
+    }
+
+    button {
+      display: block;
+      margin: 0 auto;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align: center;">Click to Change Shape Color</h2>
+
+  <!-- Shape -->
+  <div id="shape"></div>
+
+  <!-- Button -->
+  <button onclick="changeColor()">Change Color</button>
+
+  <script>
+    function changeColor() {
+      const shape = document.getElementById("shape");
+      const colors = ["red", "green", "orange", "purple", "pink", "yellow", "teal"];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      shape.style.backgroundColor = randomColor;
+    }
+  </script>
+
+</body>
+</html>

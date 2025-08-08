@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Responsive CRUD App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="crud.css">
+</head>
+<body>
+
+  <h2>Responsive CRUD App</h2>
+
+  <div class="top-bar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search..." onkeyup="searchTable()">
+    </div>
+    <div class="button-group">
+      <button class="add-btn" onclick="openModal()">
+        <i class="fa fa-plus-circle"></i> Add Entry
+      </button>
+      <button class="undo-btn" onclick="undo()">
+        <i class="fa fa-rotate-left"></i> Undo Last Delete
+      </button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th><input type="checkbox" onclick="selectAll(this)"></th>
+          <th>S.No</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Job</th>
+          <th>Location</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="entryModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle">Add Entry</h3>
+      <input type="text" id="name" placeholder="Name">
+      <input type="email" id="email" placeholder="Email">
+      <input type="text" id="job" placeholder="Job">
+      <input type="text" id="location" placeholder="Location">
+      <button class="add-btn" onclick="addOrUpdate()">Submit</button>
+    </div>
+  </div>
+
+  <!-- External JS -->
+  <script src="crud.js"></script>
+</body>
+</html>

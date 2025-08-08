@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CRUD with Modal, Icons, Undo & Select All</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial;
+      background: #f0f0f0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      text-align: left;
+    }
+
+    .search-box input {
+      padding: 8px;
+      font-size: 14px;
+      width: 250px;
+    }
+
+    .button-group {
+      text-align: right;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .add-btn { background: green; color: white; }
+    .undo-btn { background: blue; color: white; }
+    .edit-btn { background: orange; color: white; }
+    .delete-btn { background: red; color: white; }
+    .view-btn { background: purple; color: white; }
+
+    table {
+      margin-top: 10px;
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    th {
+      background-color: #333;
+      color: white;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 99;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      width: 300px;
+      border-radius: 10px;
+      position: relative;
+      text-align: left;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>CRUD Student App</h2>
+
+  <!-- Top bar with Search and Buttons -->
+  <div class="top-bar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search..." onkeyup="searchTable()">
+    </div>
+    <div class="button-group">
+      <button class="add-btn" onclick="openModal()"><i class="fa fa-plus"></i> Add</button>
+      <button class="undo-btn" onclick="undo()"><i class="fa fa-rotate-left"></i> Undo</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table>
+    <thead>
+      <tr>
+        <th><input type="checkbox" onclick="selectAll(this)"></th>
+        <th>S.No</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Job</th>
+        <th>Location</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <!-- Modal Popup Box -->
+  <div class="modal" id="entryModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle">Add Entry</h3>
+      <input type="text" id="name" placeholder="Name">
+      <input type="email" id="email" placeholder="Email">
+      <input type="text" id="job" placeholder="Job">
+      <input type="text" id="location" placeholder="Location">
+      <button class="add-btn" onclick="addOrUpdate()">Submit</button>
+    </div>
+  </div>
+
+  <script>
+    let data = [];
+    let editIndex = -1;
+    let lastDeleted = null;
+
+    function openModal() {
+      document.getElementById("entryModal").style.display = "block";
+      document.getElementById("modalTitle").innerText = "Add Entry";
+      clearForm();
+    }
+
+    function closeModal() {
+      document.getElementById("entryModal").style.display = "none";
+    }
+
+    function addOrUpdate() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const job = document.getElementById("job").value.trim();
+      const location = document.getElementById("location").value.trim();
+
+      if (!name || !email || !job || !location) {
+        alert("Fill all fields.");
+        return;
+      }
+
+      const entry = { name, email, job, location };
+
+      if (editIndex === -1) {
+        data.push(entry);
+        alert("Added successfully!");
+      } else {
+        data[editIndex] = entry;
+        editIndex = -1;
+        alert("Updated successfully!");
+      }
+
+      closeModal();
+      displayTable();
+    }
+
+    function clearForm() {
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+      document.getElementById("job").value = "";
+      document.getElementById("location").value = "";
+    }
+
+    function displayTable(filteredData = data) {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      filteredData.forEach((item, index) => {
+        let row = `<tr>
+          <td><input type="checkbox" class="row-check"></td>
+          <td>${index + 1}</td>
+          <td>${item.name}</td>
+          <td>${item.email}</td>
+          <td>${item.job}</td>
+          <td>${item.location}</td>
+          <td>
+            <button class="view-btn" onclick="view(${index})" title="View"><i class="fa fa-eye"></i></button>
+            <button class="edit-btn" onclick="edit(${index})" title="Edit"><i class="fa fa-edit"></i></button>
+            <button class="delete-btn" onclick="deleteItem(${index})" title="Delete"><i class="fa fa-trash"></i></button>
+          </td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function view(index) {
+      const item = data[index];
+      alert(`Details:\nName: ${item.name}\nEmail: ${item.email}\nJob: ${item.job}\nLocation: ${item.location}`);
+    }
+
+    function edit(index) {
+      const item = data[index];
+      document.getElementById("name").value = item.name;
+      document.getElementById("email").value = item.email;
+      document.getElementById("job").value = item.job;
+      document.getElementById("location").value = item.location;
+      editIndex = index;
+      document.getElementById("modalTitle").innerText = "Edit Entry";
+      openModal();
+    }
+
+    function deleteItem(index) {
+      lastDeleted = {
+        entry: data[index],
+        position: index
+      };
+      data.splice(index, 1);
+      displayTable();
+      alert("Deleted! Use Undo to restore.");
+    }
+
+    function undo() {
+      if (lastDeleted) {
+        data.splice(lastDeleted.position, 0, lastDeleted.entry);
+        lastDeleted = null;
+        displayTable();
+        alert("Undo successful!");
+      } else {
+        alert("No item to undo.");
+      }
+    }
+
+    function selectAll(masterCheckbox) {
+      const checkboxes = document.querySelectorAll(".row-check");
+      checkboxes.forEach(cb => cb.checked = masterCheckbox.checked);
+    }
+
+    function searchTable() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = data.filter(item =>
+        item.name.toLowerCase().includes(keyword) ||
+        item.email.toLowerCase().includes(keyword) ||
+        item.job.toLowerCase().includes(keyword) ||
+        item.location.toLowerCase().includes(keyword)
+      );
+      displayTable(filtered);
+    }
+  </script>
+
+</body>
+</html>

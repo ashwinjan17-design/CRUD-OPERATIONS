@@ -1,0 +1,11 @@
+.fancy-box {
+  background-color: #526152;
+  color: rgb(255, 255, 255);
+  padding: 20px;
+  text-align: center;
+  width: 300px;
+  margin: 100px auto;
+  border-radius: 10px;
+  font-size: 18px;
+  box-shadow: 0 0 10px rgba(75, 12, 12, 0.2);
+}
